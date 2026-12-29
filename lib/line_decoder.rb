@@ -11,8 +11,7 @@ class LineDecoder
   def feed(chunk)
     @pending << chunk
     lines = @pending.split("\n", -1)
-    @pending = lines.pop
-    return [] unless @pending.empty?
+    @pending = lines.pop || +''
 
     lines.map { |line| JSON.parse(line) }
   end
